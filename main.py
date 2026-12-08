@@ -53,6 +53,8 @@ def emit(raw: bytes, output_dir: Path) -> Path:
     output_dir.mkdir(parents=True, exist_ok=True)
     target = output_dir / ENTRY_NAME
     target.write_bytes(raw)
+    if target.read_bytes() != raw:
+        raise GateError(f"{target} failed write-back verification")
     return target
 
 
